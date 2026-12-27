@@ -1,46 +1,67 @@
 // Menyiapkan canvas serta posisi awal paddle, bola, dan brick, dijalankan sekali saat game dibuka.
 function setup() {
   createCanvas(360, 640);
+  resetGame();
+}
+
+// Memperbarui dan menggambar ulang game di setiap frame.
+function draw() {
+  background(20);
+  if (currentScreen === "start") {
+    drawStartScreen();
+  } else if (currentScreen === "playing") {
+    playGame();
+  } else if (currentScreen === "win") {
+    drawWinScreen();
+  } else if (currentScreen === "gameOver") {
+    drawGameOverScreen();
+  }
+}
+
+// Meluncurkan bola saat mouse diklik.
+function mousePressed() {
+  if (currentScreen === "start") {
+    if (isMouseOnButton(startButtonY)) {
+      currentScreen = "playing";
+    }
+  } else if (currentScreen === "playing") {
+    launchBall();
+  } else if (isMouseOnButton(playAgainButtonY)) {
+    resetGame();
+    currentScreen = "start";
+  }
+}
+
+// Meluncurkan bola saat spasi ditekan.
+function keyPressed() {
+  if (currentScreen === "playing") {
+    launchBallWithSpace();
+  }
+}
+
+function resetGame() {
   resetPaddle();
   resetBall();
   resetBricks();
   resetLives();
 }
 
-// Memperbarui dan menggambar ulang game di setiap frame.
-function draw() {
-  background(20);
-  if (hasNoLivesLeft()) {
-    drawGameOverScreen();
-    return;
-  }
+function playGame() {
   updatePaddle();
   rememberBallPosition();
   updateBall();
   bounceOffBricks();
-  if (hasBallFallen()) {
+  if (areAllBricksBroken()) {
+    currentScreen = "win";
+  } else if (hasBallFallen()) {
     loseLife();
-    if (!hasNoLivesLeft()) {
+    if (hasNoLivesLeft()) {
+      currentScreen = "gameOver";
+    } else {
       resetBall();
     }
   }
   drawBricks();
   drawPaddle();
   drawBall();
-}
-
-// Meluncurkan bola saat mouse diklik.
-function mousePressed() {
-  if (hasNoLivesLeft()) {
-    return;
-  }
-  launchBall();
-}
-
-// Meluncurkan bola saat spasi ditekan.
-function keyPressed() {
-  if (hasNoLivesLeft()) {
-    return;
-  }
-  launchBallWithSpace();
 }

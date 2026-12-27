@@ -1,7 +1,64 @@
-function drawGameOverScreen() {
+const buttonX = 80;
+const buttonWidth = 200;
+const buttonHeight = 48;
+const startButtonY = 227;
+const playAgainButtonY = 394;
+
+let currentScreen = "start";
+
+function drawCenteredText(message, y, size) {
   noStroke();
   fill(255);
   textAlign(CENTER, CENTER);
-  textSize(32);
-  text("Game Over", width / 2, height / 2);
+  textSize(size);
+  text(message, width / 2, y);
+}
+
+function drawButton(label, y) {
+  noFill();
+  stroke(255);
+  rect(buttonX, y, buttonWidth, buttonHeight, 12);
+  drawCenteredText(label, y + buttonHeight / 2, 20);
+}
+
+function isMouseOnButton(y) {
+  return (
+    mouseX >= buttonX &&
+    mouseX <= buttonX + buttonWidth &&
+    mouseY >= y &&
+    mouseY <= y + buttonHeight
+  );
+}
+
+function drawStartScreen() {
+  drawCenteredText("BREAKOUT", 74, 40);
+
+  for (let i = 0; i < 4; i++) {
+    rect(94 + i * 44, 115, 40, 14);
+  }
+  circle(180, 160, 12);
+  rect(150, 185, 60, 8);
+
+  drawButton("Main", startButtonY);
+
+  drawCenteredText("Cara main", 325, 20);
+  drawCenteredText("Geser mouse: gerakkan paddle", 360, 16);
+  drawCenteredText("Klik / spasi: luncurkan bola", 388, 16);
+}
+
+function drawEndScreen(title) {
+  drawCenteredText(title, 217, 36);
+  stroke(255);
+  line(80, 255, 280, 255);
+  drawCenteredText("Skor akhir", 290, 18);
+  drawCenteredText(score, 335, 40);
+  drawButton("Main lagi", playAgainButtonY);
+}
+
+function drawWinScreen() {
+  drawEndScreen("Kamu menang!");
+}
+
+function drawGameOverScreen() {
+  drawEndScreen("Game Over");
 }
