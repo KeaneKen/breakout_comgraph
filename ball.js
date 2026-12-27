@@ -1,7 +1,8 @@
 const ballRadius = 8;
 const maxBounceAngle = Math.PI / 3;
+const playAreaTop = 64;
 
-let ballSpeed = 5;
+let ballSpeed = 7;
 let ballX;
 let ballY;
 let ballDirectionX = 0;
@@ -38,7 +39,7 @@ function launchBallWithSpace() {
   }
 }
 
-// Memantulkan bola dari dinding kiri, kanan, dan atas.
+// Memantulkan bola dari dinding kiri, dinding kanan, dan batas bawah area skor.
 function bounceOffWalls() {
   if (ballX < ballRadius) {
     ballX = ballRadius;
@@ -48,8 +49,8 @@ function bounceOffWalls() {
     ballX = width - ballRadius;
     ballDirectionX = -ballDirectionX;
   }
-  if (ballY < ballRadius) {
-    ballY = ballRadius;
+  if (ballY < playAreaTop + ballRadius) {
+    ballY = playAreaTop + ballRadius;
     ballDirectionY = -ballDirectionY;
   }
 }

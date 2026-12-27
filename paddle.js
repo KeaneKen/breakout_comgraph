@@ -1,6 +1,6 @@
 const paddleY = 600;
 const paddleHeight = 12;
-const paddleSpeed = 6;
+const paddleSpeed = 8;
 
 let paddleWidth = 80;
 let paddleCenterX;
