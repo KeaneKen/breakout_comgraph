@@ -44,6 +44,7 @@ function resetGame() {
   resetBall();
   resetBricks();
   resetLives();
+  level = 1;
 }
 
 function playGame() {
@@ -64,4 +65,5 @@ function playGame() {
   drawBricks();
   drawPaddle();
   drawBall();
+  drawHud();
 }
