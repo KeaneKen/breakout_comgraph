@@ -4,17 +4,25 @@ function setup() {
   resetPaddle();
   resetBall();
   resetBricks();
+  resetLives();
 }
 
 // Memperbarui dan menggambar ulang game di setiap frame.
 function draw() {
   background(20);
+  if (hasNoLivesLeft()) {
+    drawGameOverScreen();
+    return;
+  }
   updatePaddle();
   rememberBallPosition();
   updateBall();
   bounceOffBricks();
   if (hasBallFallen()) {
-    resetBall();
+    loseLife();
+    if (!hasNoLivesLeft()) {
+      resetBall();
+    }
   }
   drawBricks();
   drawPaddle();
@@ -23,10 +31,16 @@ function draw() {
 
 // Meluncurkan bola saat mouse diklik.
 function mousePressed() {
+  if (hasNoLivesLeft()) {
+    return;
+  }
   launchBall();
 }
 
 // Meluncurkan bola saat spasi ditekan.
 function keyPressed() {
+  if (hasNoLivesLeft()) {
+    return;
+  }
   launchBallWithSpace();
 }
