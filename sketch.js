@@ -18,7 +18,7 @@ function draw() {
   }
 }
 
-// Meluncurkan bola saat mouse diklik.
+// Mengurus klik tombol Main dan Main lagi, atau meluncurkan bola saat bermain.
 function mousePressed() {
   if (currentScreen === "start") {
     if (isMouseOnButton(startButtonY)) {
@@ -39,13 +39,16 @@ function keyPressed() {
   }
 }
 
+// Mengulang semua bagian game dari awal.
 function resetGame() {
   resetPaddle();
   resetBall();
   resetBricks();
   resetLives();
+  level = 1;
 }
 
+// Menjalankan permainan, lalu mengecek menang atau kalah.
 function playGame() {
   updatePaddle();
   rememberBallPosition();
@@ -64,4 +67,5 @@ function playGame() {
   drawBricks();
   drawPaddle();
   drawBall();
+  drawHud();
 }
