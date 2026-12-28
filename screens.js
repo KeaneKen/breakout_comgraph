@@ -6,6 +6,7 @@ const playAgainButtonY = 394;
 
 let currentScreen = "start";
 
+// Menulis teks putih di tengah canvas.
 function drawCenteredText(message, y, size) {
   noStroke();
   fill(255);
@@ -14,6 +15,7 @@ function drawCenteredText(message, y, size) {
   text(message, width / 2, y);
 }
 
+// Menggambar tombol dengan tulisan di tengahnya.
 function drawButton(label, y) {
   noFill();
   stroke(255);
@@ -21,6 +23,7 @@ function drawButton(label, y) {
   drawCenteredText(label, y + buttonHeight / 2, 20);
 }
 
+// Mengecek apakah mouse ada di atas tombol.
 function isMouseOnButton(y) {
   return (
     mouseX >= buttonX &&
@@ -30,6 +33,7 @@ function isMouseOnButton(y) {
   );
 }
 
+// Menampilkan layar mulai dan cara main.
 function drawStartScreen() {
   drawCenteredText("BREAKOUT", 74, 40);
 
@@ -46,6 +50,7 @@ function drawStartScreen() {
   drawCenteredText("Klik / spasi: luncurkan bola", 388, 16);
 }
 
+// Menampilkan judul, skor akhir, dan tombol main lagi.
 function drawEndScreen(title) {
   drawCenteredText(title, 217, 36);
   stroke(255);
@@ -55,10 +60,12 @@ function drawEndScreen(title) {
   drawButton("Main lagi", playAgainButtonY);
 }
 
+// Menampilkan layar menang.
 function drawWinScreen() {
   drawEndScreen("Kamu menang!");
 }
 
+// Menampilkan layar game over.
 function drawGameOverScreen() {
   drawEndScreen("Game Over");
 }

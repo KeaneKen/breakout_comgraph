@@ -39,6 +39,7 @@ function keyPressed() {
   }
 }
 
+// Mengulang semua bagian game dari awal.
 function resetGame() {
   resetPaddle();
   resetBall();
@@ -47,6 +48,7 @@ function resetGame() {
   level = 1;
 }
 
+// Menjalankan permainan, lalu mengecek menang atau kalah.
 function playGame() {
   updatePaddle();
   rememberBallPosition();

@@ -1,5 +1,6 @@
 let level = 1;
 
+// Menulis teks putih di area skor.
 function drawHudText(message, x, y, size) {
   noStroke();
   fill(255);
@@ -8,12 +9,14 @@ function drawHudText(message, x, y, size) {
   text(message, x, y);
 }
 
+// Menggambar satu hati dari dua lingkaran dan satu segitiga.
 function drawHeart(x, y) {
   circle(x - 3.5, y - 3, 9);
   circle(x + 3.5, y - 3, 9);
   triangle(x - 7, y, x + 7, y, x, y + 7);
 }
 
+// Menggambar hati sesuai jumlah nyawa, yang sudah hilang jadi abu-abu.
 function drawLives() {
   noStroke();
   for (let i = 0; i < startingLives; i++) {
@@ -26,6 +29,7 @@ function drawLives() {
   }
 }
 
+// Menampilkan skor, nyawa, dan level di atas canvas.
 function drawHud() {
   drawHudText("Skor", 40, 20, 16);
   drawHudText(score, 40, 44, 20);
