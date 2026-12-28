@@ -18,7 +18,7 @@ function draw() {
   }
 }
 
-// Meluncurkan bola saat mouse diklik.
+// Mengurus klik tombol Main dan Main lagi, atau meluncurkan bola saat bermain.
 function mousePressed() {
   if (currentScreen === "start") {
     if (isMouseOnButton(startButtonY)) {
